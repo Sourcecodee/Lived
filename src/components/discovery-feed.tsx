@@ -22,13 +22,13 @@ import type {
 } from "@/types/content";
 
 const sources = [
+  { id: "photography", label: "Photography" },
   { id: "art", label: "Art" },
   { id: "modern-art", label: "Modern art" },
   { id: "music", label: "Songs" },
   { id: "code", label: "Codebases" },
   { id: "books", label: "Books" },
   { id: "ideas", label: "Ideas & research" },
-  { id: "photography", label: "Photography" },
 ] as const;
 
 type SourceId = (typeof sources)[number]["id"];
@@ -36,7 +36,7 @@ type SourceId = (typeof sources)[number]["id"];
 const sourceNotes: Record<SourceId, string> = {
   art: "Browse public-domain artworks from The Art Institute of Chicago and The Met, across periods and materials.",
   "modern-art":
-    "Public-domain works dated 1860–1969 from The Art Institute of Chicago and The Met, with each museum record and rights status attached.",
+    "Modern, abstract, contemporary, and experimental visual work from Unsplash photographers, with source and photographer attribution attached.",
   music:
     "Track discovery from Deezer. Listen to the available 30-second preview or continue to the artist’s listening page.",
   code:
@@ -46,7 +46,7 @@ const sourceNotes: Record<SourceId, string> = {
   ideas:
     "Explore published research and writing through Crossref metadata. Open each source to read the work.",
   photography:
-    "Photographs from Wikimedia Commons with creator attribution and item-level license information.",
+    "Explore nature, wildlife, landscapes, portraits, and visual stories from Unsplash photographers.",
 };
 
 function isErrorPayload(value: unknown): value is { error: string } {
@@ -316,7 +316,7 @@ function PhotoCard({ item }: { item: Extract<DiscoveryItem, { kind: "photo" }> }
     <article className="border-b border-[#d9d0c3] pb-8">
       <PostHeader
         creator={item.artist || "Creator not recorded"}
-        source="Photography · Wikimedia Commons"
+        source="Photography · Unsplash"
         href={item.sourceUrl}
       />
       <a
@@ -331,7 +331,7 @@ function PhotoCard({ item }: { item: Extract<DiscoveryItem, { kind: "photo" }> }
           fill
           unoptimized
           sizes="(max-width: 700px) 100vw, 760px"
-          className="object-contain"
+          className="object-cover"
         />
       </a>
       <div className="flex items-start justify-between gap-4 pt-4">
@@ -341,19 +341,28 @@ function PhotoCard({ item }: { item: Extract<DiscoveryItem, { kind: "photo" }> }
             {item.artist || "Creator not recorded"}
           </p>
         </div>
-        {item.rightsUrl && (
+        {item.rightsUrl && item.artist && (
           <a
             href={item.rightsUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex shrink-0 items-center gap-1 text-[13px] text-[#783e42] underline underline-offset-4"
           >
-            License <ExternalLink size={13} />
+            {item.artist} <ExternalLink size={13} />
           </a>
         )}
       </div>
       <p className="mt-2 text-[13px] leading-5 text-[#756d63]">
-        {item.license} · Check the source record for attribution and reuse terms.
+        Photo by {item.artist || "an Unsplash photographer"} on{" "}
+        <a
+          href="https://unsplash.com/?utm_source=lived&utm_medium=referral"
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-4 hover:text-[#783e42]"
+        >
+          Unsplash
+        </a>{" "}
+        · {item.license}. Check the source record for current terms.
       </p>
     </article>
   );
@@ -369,7 +378,7 @@ function DiscoveryCard({ item }: { item: DiscoveryItem }) {
 }
 
 export function DiscoveryFeed() {
-  const [source, setSource] = useState<SourceId>("art");
+  const [source, setSource] = useState<SourceId>("photography");
   const [queryInput, setQueryInput] = useState("");
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<DiscoveryItem[]>([]);
@@ -698,7 +707,7 @@ export function DiscoveryFeed() {
                     ? "Open Library is a shared book catalog. Cover availability and edition metadata may vary by record."
                     : source === "ideas"
                       ? "Crossref indexes publication metadata. An index record does not grant access to or reuse rights for full text."
-                      : "Wikimedia Commons records include creator and license metadata. Check each source page for the license terms and attribution requirements."}
+                      : "Unsplash photos are hotlinked from the API response and include photographer and Unsplash attribution. Check each source page for current terms."}
               </p>
             )}
             {hasMore && (

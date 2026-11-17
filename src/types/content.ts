@@ -99,7 +99,7 @@ export interface IdeaDiscovery {
 
 export interface PhotoDiscovery {
   kind: "photo";
-  id: number;
+  id: string;
   title: string;
   artist: string | null;
   imageUrl: string;

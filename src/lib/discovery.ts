@@ -14,7 +14,7 @@ const DEEZER_API = "https://api.deezer.com";
 const GITHUB_API = "https://api.github.com";
 const OPEN_LIBRARY_API = "https://openlibrary.org";
 const CROSSREF_API = "https://api.crossref.org/works";
-const WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php";
+const UNSPLASH_API = "https://api.unsplash.com";
 
 interface MetSearchResponse {
   total: number;
@@ -90,25 +90,23 @@ interface CrossrefResponse {
   message: { "total-results": number; items: CrossrefWork[] };
 }
 
-interface WikimediaImageInfo {
-  thumburl?: string;
-  descriptionurl?: string;
-  extmetadata?: {
-    Artist?: { value?: string };
-    LicenseShortName?: { value?: string };
-    LicenseUrl?: { value?: string };
+interface UnsplashPhoto {
+  id: string;
+  alt_description: string | null;
+  description: string | null;
+  urls: { regular: string; small: string };
+  user: {
+    name: string;
+    username: string;
+    links: { html: string };
   };
+  links: { html: string };
 }
 
-interface WikimediaPage {
-  pageid: number;
-  title: string;
-  imageinfo?: WikimediaImageInfo[];
-}
-
-interface WikimediaResponse {
-  query?: { pages?: WikimediaPage[] };
-  continue?: { gsroffset?: number };
+interface UnsplashSearchResponse {
+  total: number;
+  total_pages: number;
+  results: UnsplashPhoto[];
 }
 
 const DISCOVERY_PAGE_SIZE = 12;
@@ -265,11 +263,7 @@ async function searchMusic(
   );
   const queryTerms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const relevantTracks = [...uniqueTracks.values()].filter((track) => {
-    const searchableText = [
-      track.title,
-      track.artist.name,
-      track.album.title,
-    ]
+    const searchableText = [track.title, track.artist.name, track.album.title]
       .join(" ")
       .toLocaleLowerCase();
     return queryTerms.every((term) => searchableText.includes(term));
@@ -434,43 +428,52 @@ async function searchPhotography(
   query: string,
   page: number,
 ): Promise<{ data: DiscoveryItem[]; hasMore: boolean }> {
-  const url = new URL(WIKIMEDIA_API);
-  url.searchParams.set("action", "query");
-  url.searchParams.set("generator", "search");
-  url.searchParams.set(
-    "gsrsearch",
-    query ? `${query} filetype:bitmap` : "portrait photography filetype:bitmap",
-  );
-  url.searchParams.set("gsrnamespace", "6");
-  url.searchParams.set("gsrlimit", String(DISCOVERY_PAGE_SIZE));
-  url.searchParams.set("gsroffset", String((page - 1) * DISCOVERY_PAGE_SIZE));
-  url.searchParams.set("prop", "imageinfo");
-  url.searchParams.set("iiprop", "url|extmetadata");
-  url.searchParams.set("iiurlwidth", "1000");
-  url.searchParams.set("format", "json");
-  url.searchParams.set("formatversion", "2");
-  const response = await fetchJson<WikimediaResponse>(url, {
-    "User-Agent": "LivedDiscovery/1.0 (https://lived.example)",
-  });
+  const accessKey = process.env.UNSPLASH_ACCESS_KEY;
+  if (!accessKey) {
+    throw new Error(
+      "Unsplash is not configured. Add UNSPLASH_ACCESS_KEY to .env.local and restart the dev server.",
+    );
+  }
 
-  const data = (response.query?.pages ?? []).flatMap((resultPage): PhotoDiscovery[] => {
-    const info = resultPage.imageinfo?.[0];
-    const license = info?.extmetadata?.LicenseShortName?.value;
-    if (!info?.thumburl || !info.descriptionurl || !license) return [];
-    return [{
+  const searchQueries = query
+    ? [query]
+    : ["nature wildlife photography", "landscape travel photography", "people portrait photography"];
+  const perPage = query
+    ? DISCOVERY_PAGE_SIZE
+    : Math.ceil(DISCOVERY_PAGE_SIZE / searchQueries.length);
+  const responses = await Promise.all(
+    searchQueries.map(async (searchQuery) => {
+      const url = new URL("/search/photos", UNSPLASH_API);
+      url.searchParams.set("query", searchQuery);
+      url.searchParams.set("page", String(page));
+      url.searchParams.set("per_page", String(perPage));
+      url.searchParams.set("content_filter", "high");
+      return fetchJson<UnsplashSearchResponse>(url, {
+        Authorization: `Client-ID ${accessKey}`,
+      });
+    }),
+  );
+
+  const attributionQuery = "utm_source=lived&utm_medium=referral";
+  const data = responses
+    .flatMap((response) => response.results)
+    .sort(() => Math.random() - 0.5)
+    .map(
+    (photo): PhotoDiscovery => ({
       kind: "photo",
-      id: resultPage.pageid,
-      title: cleanMetadataText(resultPage.title.replace(/^File:/, "")),
-      artist: info.extmetadata?.Artist?.value
-        ? cleanMetadataText(info.extmetadata.Artist.value)
-        : null,
-      imageUrl: info.thumburl,
-      sourceUrl: info.descriptionurl,
-      license: cleanMetadataText(license),
-      rightsUrl: info.extmetadata?.LicenseUrl?.value ?? null,
-    }];
-  });
-  return { data, hasMore: response.continue !== undefined };
+      id: photo.id,
+      title: photo.description || photo.alt_description || "Untitled photograph",
+      artist: photo.user.name,
+      imageUrl: photo.urls.regular,
+      sourceUrl: `${photo.links.html}?${attributionQuery}`,
+      license: "Unsplash License",
+      rightsUrl: `${photo.user.links.html}?${attributionQuery}`,
+    }),
+  );
+  return {
+    data,
+    hasMore: responses.some((response) => page < response.total_pages),
+  };
 }
 
 export async function searchDiscovery(
@@ -487,14 +490,25 @@ export async function searchDiscovery(
     }
   | null
 > {
-  if (source === "art" || source === "modern-art") {
-    const modernOnly = source === "modern-art";
-    const result = await searchArt(query, modernOnly, page);
+  if (source === "art") {
+    const result = await searchArt(query, false, page);
     return {
       source: "Art Institute of Chicago and The Metropolitan Museum of Art",
       sourceUrl: "https://www.artic.edu/open-access/public-api/",
       data: result.data,
       warnings: result.warnings,
+      pagination: { page, hasMore: result.hasMore },
+    };
+  }
+  if (source === "modern-art") {
+    const result = await searchPhotography(
+      query || "modern art abstract contemporary experimental art",
+      page,
+    );
+    return {
+      source: "Unsplash",
+      sourceUrl: "https://unsplash.com/?utm_source=lived&utm_medium=referral",
+      data: result.data,
       pagination: { page, hasMore: result.hasMore },
     };
   }
@@ -537,8 +551,8 @@ export async function searchDiscovery(
   if (source === "photography") {
     const result = await searchPhotography(query, page);
     return {
-      source: "Wikimedia Commons",
-      sourceUrl: "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      source: "Unsplash",
+      sourceUrl: "https://unsplash.com/?utm_source=lived&utm_medium=referral",
       data: result.data,
       pagination: { page, hasMore: result.hasMore },
     };

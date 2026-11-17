@@ -11,6 +11,18 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Unsplash setup
+
+Photography discovery uses the Unsplash API. To configure it:
+
+1. Create an application at [Unsplash Developers](https://unsplash.com/developers).
+2. Copy `.env.example` to `.env.local`.
+3. Replace `your_unsplash_access_key_here` with the app's Access Key.
+4. Restart `npm run dev`.
+
+The key is read only in the server-side `/api/v1/discovery/photography` route. Do not name it `NEXT_PUBLIC_UNSPLASH_ACCESS_KEY` or commit `.env.local`.
+
+
 ## Product areas
 
 - `/explore` — browse editorial paths and a source-linked feed for art, modern art, songs, codebases, books, ideas, and photography.
@@ -44,7 +56,7 @@ The creator form records work details, authorship context, optional AI-use discl
 - `GET /api/v1/discovery/code?q=&page=1` — searches public GitHub repositories with maintainer, language, and declared-license metadata.
 - `GET /api/v1/discovery/books?q=&page=1` — searches Open Library book records and cover metadata.
 - `GET /api/v1/discovery/ideas?q=&page=1` — searches Crossref journal-article metadata and DOI links.
-- `GET /api/v1/discovery/photography?q=&page=1` — searches Wikimedia Commons and returns only media records with creator, source, and license data.
+- `GET /api/v1/discovery/photography?q=&page=1` — searches Unsplash and returns hotlinked image URLs with photographer and source attribution.
 
 Discovery endpoints return 12 records per page and include `pagination.hasMore`; the feed appends more results as you scroll.
 - `GET /api/v1/resources?type=experience|thought|codebase&q=&page=1&limit=12` — community collection endpoint; currently returns an empty collection.
@@ -62,7 +74,7 @@ Discovery endpoints return 12 records per page and include `pagination.hasMore`;
 - **GitHub REST API** for public code repository discovery.
 - **Open Library Search API** for book discovery.
 - **Crossref REST API** for scholarly ideas and publication metadata.
-- **Wikimedia Commons API** for photography with item-level license and attribution details.
+- **Unsplash API** for photography discovery, hotlinked image delivery, and photographer attribution.
 
 The next platform stage needs account/auth infrastructure, a database, secure media storage, consent and moderation workflows, and a reviewer console before community publishing is enabled.
 

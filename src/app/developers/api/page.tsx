@@ -26,7 +26,7 @@ const endpoints = [
   {
     method: "GET",
     path: "/api/v1/discovery/modern-art",
-    description: "Search the Art Institute and The Met for image-bearing public-domain works dated 1860–1969. Supports q and page.",
+    description: "Search Unsplash for modern, abstract, contemporary, and experimental visual work. Supports q and page.",
   },
   {
     method: "GET",
@@ -51,7 +51,7 @@ const endpoints = [
   {
     method: "GET",
     path: "/api/v1/discovery/photography",
-    description: "Search Wikimedia Commons photographs with item-level creator and license metadata. Supports q and page.",
+    description: "Search Unsplash photographs with photographer attribution and hotlinked image URLs. Supports q and page.",
   },
   {
     method: "GET",
