@@ -11,8 +11,8 @@ const navigation = [
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
-      <header className="relative z-30 bg-[#f5f0e7]">
-        <div className="mx-auto flex min-h-[76px] max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-9">
+      <header className="relative z-30 border-b border-[#d9d8ca]/80 bg-[#f3efe6]/90 backdrop-blur-md">
+        <div className="mx-auto flex min-h-[82px] max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-9">
           <div className="flex min-w-0 items-center gap-5 sm:gap-12">
             <BrandMark />
             <nav
@@ -23,7 +23,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="shrink-0 py-2 text-[14px] text-[#625b52] transition-colors hover:text-[#783e42]"
+                  className="shrink-0 rounded-full px-3 py-2 text-[14px] text-[#6f756c] transition-colors hover:bg-[#e4e9df] hover:text-[#496f78]"
                 >
                   {item.label}
                 </Link>
@@ -39,7 +39,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </Link>
             <Link
               href="/share"
-              className="bg-[#783e42] px-3 py-2.5 text-[13px] font-medium text-[#fffaf2] hover:bg-[#5e3034] sm:px-4"
+              className="rounded-full bg-[#9a4f4a] px-4 py-2.5 text-[13px] font-semibold text-[#fffaf2] shadow-[0_5px_16px_rgba(154,79,74,0.18)] transition hover:-translate-y-0.5 hover:bg-[#7f3f3c] sm:px-5"
             >
               Share your work
             </Link>
@@ -47,7 +47,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
-      <footer className="bg-[#eee7db]">
+      <footer className="mt-12 border-t border-[#d9d8ca] bg-[#e8eadf]">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-5 py-8 sm:px-9 md:flex-row md:items-center md:justify-between">
           <div>
             <BrandMark />

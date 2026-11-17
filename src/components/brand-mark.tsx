@@ -5,7 +5,7 @@ export function BrandMark() {
     <Link
       href="/"
       aria-label="Lived home"
-      className="display-font text-[33px] leading-none font-bold tracking-[-0.09em] text-[#29241f]"
+      className="display-font text-[33px] leading-none font-bold tracking-[-0.09em] text-[#202a27]"
     >
       lived<span className="text-[#783e42]">.</span>
     </Link>

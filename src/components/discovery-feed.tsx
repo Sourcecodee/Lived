@@ -563,10 +563,10 @@ export function DiscoveryFeed() {
                 setSource(item.id);
                 setPage(1);
               }}
-              className={`flex min-h-11 shrink-0 items-center justify-start px-4 py-2.5 text-left text-[14px] transition-colors sm:min-h-0 ${
+              className={`flex min-h-11 shrink-0 items-center justify-start rounded-full px-4 py-2.5 text-left text-[14px] font-medium transition-all sm:min-h-0 ${
                 source === item.id
-                  ? "bg-[#783e42] text-[#fffaf2]"
-                  : "bg-[#eee7db] text-[#51493f] hover:bg-[#e3d9ca]"
+                  ? "bg-[#9a4f4a] text-[#fffaf2] shadow-[0_5px_14px_rgba(154,79,74,0.2)]"
+                  : "bg-[#e5e9df] text-[#4b5d56] hover:-translate-y-0.5 hover:bg-[#d8e1d4]"
               }`}
             >
               {item.label}
@@ -583,7 +583,7 @@ export function DiscoveryFeed() {
           {sourceNotes[source]}
         </p>
         <form onSubmit={handleSearch} className="flex w-full sm:max-w-[300px]">
-          <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 border-b border-[#877d70]">
+            <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-[#d2d6c9] bg-[#fffdf8]/75 px-4 shadow-sm transition focus-within:border-[#496f78] focus-within:ring-2 focus-within:ring-[#496f78]/15">
             <Search size={16} className="shrink-0 text-[#783e42]" aria-hidden="true" />
             <input
               value={queryInput}
@@ -602,12 +602,12 @@ export function DiscoveryFeed() {
                             : "Search photographers or subjects"
               }
               aria-label={`Search ${sources.find((item) => item.id === source)?.label}`}
-              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#92887d]"
+              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#9a9d91]"
             />
           </label>
           <button
             type="submit"
-            className="ml-3 px-3 text-[14px] font-medium text-[#783e42] hover:text-[#29241f]"
+            className="ml-2 rounded-full bg-[#496f78] px-4 text-[14px] font-semibold text-white transition hover:bg-[#36565d]"
           >
             Go
           </button>
