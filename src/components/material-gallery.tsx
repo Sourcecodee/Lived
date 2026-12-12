@@ -38,9 +38,9 @@ function ArtworkEntry({
     <article className="mb-10 break-inside-avoid">
       <Link
         href={`/materials/${material.id}`}
-        className="group block text-[#29241f]"
+        className="group block text-[#111827]"
       >
-        <div className={`relative ${imageRatio} overflow-hidden bg-[#e8e1d7]`}>
+        <div className={`relative ${imageRatio} overflow-hidden bg-[#e8eef5]`}>
           {material.imageUrl ? (
             <Image
               src={material.imageUrl}
@@ -50,41 +50,41 @@ function ArtworkEntry({
               className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"
             />
           ) : (
-            <div className="flex h-full items-center justify-center px-6 text-center font-serif text-lg text-[#736a5d]">
+            <div className="flex h-full items-center justify-center px-6 text-center font-serif text-lg text-[#5f6a78]">
               {material.isPublicDomain
                 ? "No image in the collection record"
                 : "Image not shown · rights vary"}
             </div>
           )}
-          <span className="absolute left-3 top-3 bg-[#f5f0e7]/95 px-2.5 py-1 text-[12px] tracking-[0.06em] text-[#494139] uppercase">
+          <span className="absolute left-3 top-3 bg-[#f8fafc]/95 px-2.5 py-1 text-[12px] tracking-[0.06em] text-[#354154] uppercase">
             Art Institute collection
           </span>
         </div>
         <div className="flex items-start justify-between gap-4 pt-3.5">
           <div className="min-w-0">
-            <h2 className="font-serif text-[18px] leading-snug tracking-[-0.025em] group-hover:text-[#783e42]">
+            <h2 className="font-serif text-[18px] leading-snug tracking-[-0.025em] group-hover:text-[#1e46c4]">
               {material.title}
             </h2>
-            <p className="mt-1.5 text-[14px] text-[#625b52]">
+            <p className="mt-1.5 text-[14px] text-[#4c5a6b]">
               {material.artistTitle || "Artist not recorded"}
               {material.dateDisplay && ` · ${material.dateDisplay}`}
             </p>
-            <p className="mt-1 line-clamp-2 text-[13px] leading-6 text-[#756d63]">
+            <p className="mt-1 line-clamp-2 text-[13px] leading-6 text-[#5c6672]">
               {material.mediumDisplay || material.artworkTypeTitle || "Collection artwork"}
             </p>
           </div>
-          <span className="mt-1 shrink-0 text-[12px] leading-5 text-[#756d63]">
+          <span className="mt-1 shrink-0 text-[12px] leading-5 text-[#5c6672]">
             {material.isPublicDomain ? "Public domain" : "Rights vary"}
           </span>
         </div>
       </Link>
-      <p className="mt-2 text-[12px] leading-5 text-[#756d63]">
+      <p className="mt-2 text-[12px] leading-5 text-[#5c6672]">
         Collection record #{material.id} ·{" "}
         <a
           href={material.sourceUrl}
           target="_blank"
           rel="noreferrer"
-          className="underline decoration-[#b4a99b] underline-offset-2 hover:text-[#783e42]"
+          className="underline decoration-[#b7c5d3] underline-offset-2 hover:text-[#1e46c4]"
         >
           View source
         </a>
@@ -156,30 +156,30 @@ export function MaterialGallery({ initialQuery = "" }: { initialQuery?: string }
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-5 bg-[#eee7db] px-4 py-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-8 flex flex-col gap-5 bg-[#eef2f7] px-4 py-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[12px] font-semibold tracking-[0.12em] text-[#783e42] uppercase">
+          <p className="text-[12px] font-semibold tracking-[0.12em] text-[#1e46c4] uppercase">
             Art Institute of Chicago · Open Access
           </p>
-          <p className="mt-1.5 max-w-[540px] text-[14px] leading-6 text-[#625b52]">
+          <p className="mt-1.5 max-w-[540px] text-[14px] leading-6 text-[#4c5a6b]">
             Original works with museum attribution, rights information, and a
             direct link to each collection record.
           </p>
         </div>
         <form onSubmit={handleSearch} className="flex w-full sm:max-w-[355px]">
-          <label className="flex h-11 min-w-0 flex-1 items-center gap-2.5 border-b border-[#877d70]">
-            <Search size={15} className="shrink-0 text-[#783e42]" aria-hidden="true" />
+          <label className="flex h-11 min-w-0 flex-1 items-center gap-2.5 border-b border-[#75808e]">
+            <Search size={15} className="shrink-0 text-[#1e46c4]" aria-hidden="true" />
             <input
               value={queryInput}
               onChange={(event) => setQueryInput(event.target.value)}
               placeholder="Search art, artist, or material"
               aria-label="Search Art Institute collection"
-              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#92887d]"
+              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#98a2b3]"
             />
           </label>
           <button
             type="submit"
-            className="ml-3 border border-[#783e42] px-4 text-[13px] font-medium text-[#783e42] transition-colors hover:bg-[#783e42] hover:text-white"
+            className="ml-3 border border-[#1e46c4] px-4 text-[13px] font-medium text-[#1e46c4] transition-colors hover:bg-[#1e46c4] hover:text-white"
           >
             Search
           </button>
@@ -188,35 +188,35 @@ export function MaterialGallery({ initialQuery = "" }: { initialQuery?: string }
 
       {loading ? (
         <div aria-live="polite" className="py-16 text-center">
-          <p className="font-serif text-2xl text-[#29241f]">Opening the collection…</p>
-          <p className="mt-2 text-[14px] text-[#625b52]">
+          <p className="font-serif text-2xl text-[#111827]">Opening the collection…</p>
+          <p className="mt-2 text-[14px] text-[#4c5a6b]">
             Loading current records from the Art Institute of Chicago API.
           </p>
         </div>
       ) : errorMessage ? (
-        <div role="alert" className="bg-[#f0e2dc] px-5 py-7">
-          <p className="font-serif text-xl text-[#783e42]">
+        <div role="alert" className="bg-[#fdecec] px-5 py-7">
+          <p className="font-serif text-xl text-[#1e46c4]">
             We couldn’t reach the collection.
           </p>
-          <p className="mt-2 text-[14px] leading-6 text-[#625b52]">{errorMessage}</p>
+          <p className="mt-2 text-[14px] leading-6 text-[#4c5a6b]">{errorMessage}</p>
           <button
             type="button"
             onClick={retry}
-            className="mt-4 inline-flex items-center gap-2 border border-[#783e42] px-4 py-2.5 text-[13px] text-[#783e42] hover:bg-[#783e42] hover:text-white"
+            className="mt-4 inline-flex items-center gap-2 border border-[#1e46c4] px-4 py-2.5 text-[13px] text-[#1e46c4] hover:bg-[#1e46c4] hover:text-white"
           >
             <RotateCw size={13} /> Try again
           </button>
         </div>
       ) : items.length === 0 ? (
-        <div className="bg-[#eee7db] px-6 py-14 text-center">
-          <p className="font-serif text-2xl text-[#29241f]">No works found.</p>
-          <p className="mt-2 text-[14px] text-[#625b52]">
+        <div className="bg-[#eef2f7] px-6 py-14 text-center">
+          <p className="font-serif text-2xl text-[#111827]">No works found.</p>
+          <p className="mt-2 text-[14px] text-[#4c5a6b]">
             Try a different artist, material, or title.
           </p>
         </div>
       ) : (
         <>
-          <div className="mb-5 flex items-center justify-between text-[13px] text-[#756d63]">
+          <div className="mb-5 flex items-center justify-between text-[13px] text-[#5c6672]">
             <p>
               {pagination?.total.toLocaleString()} collection records
               {query && ` for “${query}”`}
@@ -225,7 +225,7 @@ export function MaterialGallery({ initialQuery = "" }: { initialQuery?: string }
               href="https://www.artic.edu/open-access/public-api"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 underline decoration-[#b4a99b] underline-offset-2 hover:text-[#783e42]"
+              className="inline-flex items-center gap-1 underline decoration-[#b7c5d3] underline-offset-2 hover:text-[#1e46c4]"
             >
               About this source <ExternalLink size={11} />
             </a>
@@ -237,7 +237,7 @@ export function MaterialGallery({ initialQuery = "" }: { initialQuery?: string }
           </div>
           {pagination && pagination.totalPages > 1 && (
             <div className="mt-3 flex items-center justify-between py-4">
-              <span className="text-[10px] text-[#756d63]">
+              <span className="text-[10px] text-[#5c6672]">
                 Page {pagination.page} of {pagination.totalPages}
               </span>
               <div className="flex gap-2">
@@ -245,7 +245,7 @@ export function MaterialGallery({ initialQuery = "" }: { initialQuery?: string }
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((value) => Math.max(1, value - 1))}
-                  className="border border-[#a99d8d] px-4 py-2.5 text-[13px] text-[#51493f] enabled:hover:border-[#783e42] enabled:hover:text-[#783e42] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="border border-[#aebdcc] px-4 py-2.5 text-[13px] text-[#435064] enabled:hover:border-[#1e46c4] enabled:hover:text-[#1e46c4] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -253,7 +253,7 @@ export function MaterialGallery({ initialQuery = "" }: { initialQuery?: string }
                   type="button"
                   disabled={page >= pagination.totalPages}
                   onClick={() => setPage((value) => value + 1)}
-                  className="border border-[#a99d8d] px-4 py-2.5 text-[13px] text-[#51493f] enabled:hover:border-[#783e42] enabled:hover:text-[#783e42] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="border border-[#aebdcc] px-4 py-2.5 text-[13px] text-[#435064] enabled:hover:border-[#1e46c4] enabled:hover:text-[#1e46c4] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next
                 </button>

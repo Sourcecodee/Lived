@@ -11,23 +11,23 @@ export default function ExplorePage() {
 
         <aside className="hidden pt-12 lg:block">
           <div className="sticky top-8">
-            <p className="text-[12px] font-semibold tracking-[0.12em] text-[#68735b] uppercase">
+            <p className="text-[12px] font-semibold tracking-[0.12em] text-[#3d5a8c] uppercase">
               Editor’s paths
             </p>
             <h2 className="display-font mt-2 text-[28px] leading-tight tracking-[-0.05em]">
               Collections with a point of view.
             </h2>
-            <div className="mt-5 border-t border-[#d9d0c3]">
+            <div className="mt-5 border-t border-[#d3dde7]">
               {editorialCollections.map((collection) => (
                 <Link
                   key={collection.slug}
                   href={`/collections/${collection.slug}`}
-                  className="group block border-b border-[#d9d0c3] py-4"
+                  className="group block border-b border-[#d3dde7] py-4"
                 >
-                  <span className="block font-serif text-[18px] leading-snug group-hover:text-[#783e42]">
+                  <span className="block font-serif text-[18px] leading-snug group-hover:text-[#1e46c4]">
                     {collection.title}
                   </span>
-                  <span className="mt-1 block text-[13px] leading-5 text-[#756d63]">
+                  <span className="mt-1 block text-[13px] leading-5 text-[#5c6672]">
                     {collection.subtitle}
                   </span>
                 </Link>
@@ -35,7 +35,7 @@ export default function ExplorePage() {
             </div>
             <Link
               href="/share"
-              className="mt-6 inline-flex items-center gap-2 text-[14px] text-[#783e42] underline underline-offset-4 hover:text-[#29241f]"
+              className="mt-6 inline-flex items-center gap-2 text-[14px] text-[#1e46c4] underline underline-offset-4 hover:text-[#111827]"
             >
               Prepare to share your work <ArrowUpRight size={15} />
             </Link>
@@ -43,8 +43,8 @@ export default function ExplorePage() {
         </aside>
       </div>
 
-      <section className="mx-auto max-w-[660px] border-t border-[#d9d0c3] py-7 lg:hidden">
-        <p className="text-[12px] font-semibold tracking-[0.12em] text-[#68735b] uppercase">
+      <section className="mx-auto max-w-[660px] border-t border-[#d3dde7] py-7 lg:hidden">
+        <p className="text-[12px] font-semibold tracking-[0.12em] text-[#3d5a8c] uppercase">
           Editor’s paths
         </p>
         <div className="mt-3 grid gap-3">
@@ -52,12 +52,12 @@ export default function ExplorePage() {
             <Link
               key={collection.slug}
               href={`/collections/${collection.slug}`}
-              className="group border-b border-[#d9d0c3] py-3"
+              className="group border-b border-[#d3dde7] py-3"
             >
-              <span className="block font-serif text-[19px] group-hover:text-[#783e42]">
+              <span className="block font-serif text-[19px] group-hover:text-[#1e46c4]">
                 {collection.title}
               </span>
-              <span className="mt-1 block text-[14px] text-[#756d63]">
+              <span className="mt-1 block text-[14px] text-[#5c6672]">
                 {collection.subtitle}
               </span>
             </Link>

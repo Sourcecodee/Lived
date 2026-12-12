@@ -13,7 +13,7 @@ export default async function EditorialCollectionPage(
   return (
     <main className="mx-auto max-w-[1320px] px-5 py-8 sm:px-9 sm:py-12">
       <section className="grid gap-7 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-12">
-        <div className="relative aspect-[1.2/1] overflow-hidden bg-[#eee7db]">
+        <div className="relative aspect-[1.2/1] overflow-hidden bg-[#eef2f7]">
           <Image
             src={`/api/v1/materials/${collection.coverId}/image`}
             alt=""
@@ -24,19 +24,19 @@ export default async function EditorialCollectionPage(
           />
         </div>
         <div className="py-3">
-          <p className="text-[9px] font-semibold tracking-[0.14em] text-[#68735b] uppercase">
+          <p className="text-[9px] font-semibold tracking-[0.14em] text-[#3d5a8c] uppercase">
             An editorial collection · Art Institute of Chicago
           </p>
           <h1 className="display-font mt-4 text-[40px] leading-[1.02] tracking-[-0.06em] sm:text-[58px]">
             {collection.title}
           </h1>
-          <p className="mt-3 font-serif text-[17px] italic text-[#783e42]">
+          <p className="mt-3 font-serif text-[17px] italic text-[#1e46c4]">
             {collection.subtitle}
           </p>
-          <p className="mt-5 max-w-[540px] text-[12px] leading-6 text-[#625b52]">
+          <p className="mt-5 max-w-[540px] text-[12px] leading-6 text-[#4c5a6b]">
             {collection.description}
           </p>
-          <p className="mt-5 text-[9px] leading-5 text-[#817669]">
+          <p className="mt-5 text-[9px] leading-5 text-[#6b7684]">
             Works are discovered through the museum catalogue using this
             collection’s theme. Each record links to its source and rights
             information; inclusion is not a Lived authenticity review.
@@ -46,7 +46,7 @@ export default async function EditorialCollectionPage(
 
       <section className="mt-12 sm:mt-16">
         <div className="mb-6">
-          <p className="text-[9px] font-semibold tracking-[0.14em] text-[#783e42] uppercase">
+          <p className="text-[9px] font-semibold tracking-[0.14em] text-[#1e46c4] uppercase">
             Follow the thread
           </p>
           <h2 className="display-font mt-2 text-[30px] tracking-[-0.05em] sm:text-[38px]">

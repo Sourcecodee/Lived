@@ -20,24 +20,24 @@ export default function ConversationsPage() {
         <div className="space-y-5">
           {topics.map(({ icon: Icon, label, detail }) => (
             <div key={label} className="flex gap-4 py-2">
-              <Icon size={17} strokeWidth={1.4} className="mt-1 shrink-0 text-[#783e42]" />
+              <Icon size={17} strokeWidth={1.4} className="mt-1 shrink-0 text-[#1e46c4]" />
               <div>
-                <h2 className="font-serif text-[18px] text-[#29241f]">{label}</h2>
-                <p className="mt-1 text-[10px] leading-5 text-[#756d63]">{detail}</p>
+                <h2 className="font-serif text-[18px] text-[#111827]">{label}</h2>
+                <p className="mt-1 text-[10px] leading-5 text-[#5c6672]">{detail}</p>
               </div>
             </div>
           ))}
         </div>
-        <div className="bg-[#eee7db] p-6 sm:p-8">
-          <MessageCircle size={20} strokeWidth={1.3} className="text-[#783e42]" />
+        <div className="bg-[#eef2f7] p-6 sm:p-8">
+          <MessageCircle size={20} strokeWidth={1.3} className="text-[#1e46c4]" />
           <h2 className="display-font mt-4 text-[28px] leading-tight tracking-[-0.04em]">
             The conversation space is being built.
           </h2>
-          <p className="mt-3 text-[11px] leading-5 text-[#756d63]">
+          <p className="mt-3 text-[11px] leading-5 text-[#5c6672]">
             Accounts and community guidelines come first. When discussions
             open, they’ll be tied to people and work—not engagement scores.
           </p>
-          <Link href="/join" className="mt-6 inline-block border-b border-[#783e42] pb-1 text-[10px] text-[#783e42] hover:text-[#29241f]">
+          <Link href="/join" className="mt-6 inline-block border-b border-[#1e46c4] pb-1 text-[10px] text-[#1e46c4] hover:text-[#111827]">
             Membership details
           </Link>
         </div>

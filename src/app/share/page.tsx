@@ -110,34 +110,34 @@ export default function SharePage() {
     <main className="mx-auto max-w-[1120px] px-5 py-12 sm:px-9 sm:py-16">
       <div className="grid gap-8 md:grid-cols-[1fr_0.72fr] md:gap-16">
         <div>
-          <p className="text-[9px] font-semibold tracking-[0.15em] text-[#783e42] uppercase">
+          <p className="text-[9px] font-semibold tracking-[0.15em] text-[#1e46c4] uppercase">
             Share your work
           </p>
           <h1 className="display-font mt-4 max-w-[640px] text-[44px] leading-[1.02] tracking-[-0.06em] sm:text-[58px]">
             The work is yours. The story is yours.
           </h1>
-          <p className="mt-5 max-w-[600px] text-[12px] leading-6 text-[#756d63]">
+          <p className="mt-5 max-w-[600px] text-[12px] leading-6 text-[#5c6672]">
             Share original art, photography, music, writing, ideas, code, or a
             first-hand experience. Tell us how it came to be and keep your
             authorship attached.
           </p>
         </div>
 
-        <aside className="bg-[#eee7db] p-6 sm:p-8">
-          <p className="text-[9px] font-semibold tracking-[0.14em] text-[#68735b] uppercase">
+        <aside className="bg-[#eef2f7] p-6 sm:p-8">
+          <p className="text-[9px] font-semibold tracking-[0.14em] text-[#3d5a8c] uppercase">
             A considered review
           </p>
           <h2 className="display-font mt-3 text-[26px] leading-tight tracking-[-0.04em]">
             People before badges.
           </h2>
-          <p className="mt-3 text-[11px] leading-5 text-[#756d63]">
+          <p className="mt-3 text-[11px] leading-5 text-[#5c6672]">
             A future Lived review will consider identity, authorship, and
             provenance. Disclosing creative tools does not automatically
             disqualify a work.
           </p>
           <Link
             href="/about"
-            className="mt-5 inline-flex items-center gap-1 text-[10px] text-[#783e42] underline underline-offset-2"
+            className="mt-5 inline-flex items-center gap-1 text-[10px] text-[#1e46c4] underline underline-offset-2"
           >
             Read the review principles <ArrowUpRight size={12} />
           </Link>
@@ -146,14 +146,14 @@ export default function SharePage() {
 
       <form
         onSubmit={saveDraft}
-        className="mt-12 max-w-[800px] space-y-8 bg-[#fbf8f1] p-5 sm:mt-16 sm:p-8"
+        className="mt-12 max-w-[800px] space-y-8 bg-[#fbfcfe] p-5 sm:mt-16 sm:p-8"
       >
         <section>
-          <p className="text-[9px] font-semibold tracking-[0.13em] text-[#783e42] uppercase">
+          <p className="text-[9px] font-semibold tracking-[0.13em] text-[#1e46c4] uppercase">
             01 · The maker
           </p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
-            <label className="text-[10px] text-[#51493f]">
+            <label className="text-[10px] text-[#435064]">
               Your name or public identity <span aria-hidden="true">*</span>
               <input
                 type="text"
@@ -162,10 +162,10 @@ export default function SharePage() {
                 required
                 maxLength={100}
                 placeholder="How should we credit you?"
-                className="mt-2 h-11 w-full border-b border-[#cfc4b5] bg-transparent px-1 text-[12px] placeholder:text-[#a99d8d]"
+                className="mt-2 h-11 w-full border-b border-[#c9d6e3] bg-transparent px-1 text-[12px] placeholder:text-[#aebdcc]"
               />
             </label>
-            <label className="text-[10px] text-[#51493f]">
+            <label className="text-[10px] text-[#435064]">
               Email for review <span aria-hidden="true">*</span>
               <input
                 type="email"
@@ -174,31 +174,31 @@ export default function SharePage() {
                 required
                 maxLength={254}
                 placeholder="you@example.com"
-                className="mt-2 h-11 w-full border-b border-[#cfc4b5] bg-transparent px-1 text-[12px] placeholder:text-[#a99d8d]"
+                className="mt-2 h-11 w-full border-b border-[#c9d6e3] bg-transparent px-1 text-[12px] placeholder:text-[#aebdcc]"
               />
             </label>
-            <label className="text-[10px] text-[#51493f]">
+            <label className="text-[10px] text-[#435064]">
               Your website or creator profile
               <input
                 type="url"
                 name="creatorUrl"
                 maxLength={2048}
                 placeholder="https://"
-                className="mt-2 h-11 w-full border-b border-[#cfc4b5] bg-transparent px-1 text-[12px] placeholder:text-[#a99d8d]"
+                className="mt-2 h-11 w-full border-b border-[#c9d6e3] bg-transparent px-1 text-[12px] placeholder:text-[#aebdcc]"
               />
             </label>
-            <p className="self-end pb-2 text-[9px] leading-4 text-[#817669]">
+            <p className="self-end pb-2 text-[9px] leading-4 text-[#6b7684]">
               Your contact details stay private in this local draft.
             </p>
           </div>
         </section>
 
         <section>
-          <p className="text-[9px] font-semibold tracking-[0.13em] text-[#783e42] uppercase">
+          <p className="text-[9px] font-semibold tracking-[0.13em] text-[#1e46c4] uppercase">
             02 · The work
           </p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
-            <label className="text-[10px] text-[#51493f]">
+            <label className="text-[10px] text-[#435064]">
               Work title <span aria-hidden="true">*</span>
               <input
                 type="text"
@@ -206,16 +206,16 @@ export default function SharePage() {
                 required
                 maxLength={160}
                 placeholder="A name for your work"
-                className="mt-2 h-11 w-full border-b border-[#cfc4b5] bg-transparent px-1 text-[12px] placeholder:text-[#a99d8d]"
+                className="mt-2 h-11 w-full border-b border-[#c9d6e3] bg-transparent px-1 text-[12px] placeholder:text-[#aebdcc]"
               />
             </label>
-            <label className="text-[10px] text-[#51493f]">
+            <label className="text-[10px] text-[#435064]">
               Medium or category <span aria-hidden="true">*</span>
               <select
                 name="category"
                 defaultValue=""
                 required
-                className="mt-2 h-11 w-full border-b border-[#cfc4b5] bg-transparent px-1 text-[12px] text-[#51493f]"
+                className="mt-2 h-11 w-full border-b border-[#c9d6e3] bg-transparent px-1 text-[12px] text-[#435064]"
               >
                 <option value="" disabled>Choose a category</option>
                 <option>Art & photography</option>
@@ -228,28 +228,28 @@ export default function SharePage() {
                 <option>Other original work</option>
               </select>
             </label>
-            <label className="text-[10px] text-[#51493f]">
+            <label className="text-[10px] text-[#435064]">
               Date created, if known
               <input
                 type="text"
                 name="dateCreated"
                 maxLength={80}
                 placeholder="Year or date"
-                className="mt-2 h-11 w-full border-b border-[#cfc4b5] bg-transparent px-1 text-[12px] placeholder:text-[#a99d8d]"
+                className="mt-2 h-11 w-full border-b border-[#c9d6e3] bg-transparent px-1 text-[12px] placeholder:text-[#aebdcc]"
               />
             </label>
-            <label className="text-[10px] text-[#51493f]">
+            <label className="text-[10px] text-[#435064]">
               Link to the work, if hosted elsewhere
               <input
                 type="url"
                 name="workUrl"
                 maxLength={2048}
                 placeholder="https://"
-                className="mt-2 h-11 w-full border-b border-[#cfc4b5] bg-transparent px-1 text-[12px] placeholder:text-[#a99d8d]"
+                className="mt-2 h-11 w-full border-b border-[#c9d6e3] bg-transparent px-1 text-[12px] placeholder:text-[#aebdcc]"
               />
             </label>
           </div>
-          <label className="mt-5 block text-[10px] text-[#51493f]">
+          <label className="mt-5 block text-[10px] text-[#435064]">
             About the work and how it came to be <span aria-hidden="true">*</span>
             <textarea
               name="description"
@@ -258,10 +258,10 @@ export default function SharePage() {
               maxLength={4000}
               rows={5}
               placeholder="Your process, materials, influences, or the experience behind it…"
-              className="mt-2 w-full resize-y border-b border-[#cfc4b5] bg-transparent px-1 py-3 text-[12px] leading-5 placeholder:text-[#a99d8d]"
+              className="mt-2 w-full resize-y border-b border-[#c9d6e3] bg-transparent px-1 py-3 text-[12px] leading-5 placeholder:text-[#aebdcc]"
             />
           </label>
-          <label className="mt-6 block text-[10px] text-[#51493f]">
+          <label className="mt-6 block text-[10px] text-[#435064]">
             Add an original file for your draft
             <input
               type="file"
@@ -269,7 +269,7 @@ export default function SharePage() {
               onChange={handleFileChange}
               className="sr-only"
             />
-            <span className="mt-2 flex min-h-24 items-center justify-center gap-3 bg-[#eee7db] px-5 py-6 text-center text-[11px] text-[#756d63]">
+            <span className="mt-2 flex min-h-24 items-center justify-center gap-3 bg-[#eef2f7] px-5 py-6 text-center text-[11px] text-[#5c6672]">
               {selectedFile ? (
                 <>
                   <FileIcon size={18} />
@@ -280,22 +280,22 @@ export default function SharePage() {
               )}
             </span>
           </label>
-          <p className="mt-2 text-[9px] leading-4 text-[#817669]">
+          <p className="mt-2 text-[9px] leading-4 text-[#6b7684]">
             Selecting a file does not upload it. The saved draft includes its
             name only; the file itself is not retained.
           </p>
         </section>
 
         <section>
-          <p className="text-[9px] font-semibold tracking-[0.13em] text-[#783e42] uppercase">
+          <p className="text-[9px] font-semibold tracking-[0.13em] text-[#1e46c4] uppercase">
             03 · Creative tools and permissions
           </p>
-          <label className="mt-4 block text-[10px] text-[#51493f]">
+          <label className="mt-4 block text-[10px] text-[#435064]">
             Were generative AI tools part of making this work?
             <select
               name="aiUse"
               defaultValue="not-used"
-              className="mt-2 h-11 w-full border-b border-[#cfc4b5] bg-transparent px-1 text-[12px] sm:max-w-[460px]"
+              className="mt-2 h-11 w-full border-b border-[#c9d6e3] bg-transparent px-1 text-[12px] sm:max-w-[460px]"
             >
               <option value="not-used">No generative AI tools used</option>
               <option value="assistance">Used for assistance; the work is mine</option>
@@ -303,20 +303,20 @@ export default function SharePage() {
               <option value="prefer-not-to-say">I’d like to discuss this with a reviewer</option>
             </select>
           </label>
-          <label className="mt-4 block text-[10px] text-[#51493f]">
+          <label className="mt-4 block text-[10px] text-[#435064]">
             Anything else about the tools or process?
             <textarea
               name="aiUseDetails"
               maxLength={1000}
               rows={3}
               placeholder="Optional context for the reviewer"
-              className="mt-2 w-full resize-y border-b border-[#cfc4b5] bg-transparent px-1 py-3 text-[12px] leading-5 placeholder:text-[#a99d8d]"
+              className="mt-2 w-full resize-y border-b border-[#c9d6e3] bg-transparent px-1 py-3 text-[12px] leading-5 placeholder:text-[#aebdcc]"
             />
           </label>
 
-          <div className="mt-5 space-y-3 text-[10px] leading-5 text-[#625b52]">
+          <div className="mt-5 space-y-3 text-[10px] leading-5 text-[#4c5a6b]">
             <label className="flex items-start gap-2.5">
-              <input type="checkbox" name="displayPermission" required className="mt-1 accent-[#783e42]" />
+              <input type="checkbox" name="displayPermission" required className="mt-1 accent-[#1e46c4]" />
               <span>
                 If accepted, I grant Lived a non-exclusive permission to display
                 this work in the Lived collection. I keep ownership and may
@@ -324,21 +324,21 @@ export default function SharePage() {
               </span>
             </label>
             <label className="flex items-start gap-2.5">
-              <input type="checkbox" name="promotionPermission" className="mt-1 accent-[#783e42]" />
+              <input type="checkbox" name="promotionPermission" className="mt-1 accent-[#1e46c4]" />
               <span>
                 I also permit Lived to feature the work in editorial
                 announcements and promotion. Optional.
               </span>
             </label>
             <label className="flex items-start gap-2.5">
-              <input type="checkbox" name="commercialPermission" className="mt-1 accent-[#783e42]" />
+              <input type="checkbox" name="commercialPermission" className="mt-1 accent-[#1e46c4]" />
               <span>
                 I’m open to discussing future commercial use separately.
                 Optional; this is not a commercial-use license.
               </span>
             </label>
             <label className="flex items-start gap-2.5">
-              <input type="checkbox" name="rightsConfirmed" required className="mt-1 accent-[#783e42]" />
+              <input type="checkbox" name="rightsConfirmed" required className="mt-1 accent-[#1e46c4]" />
               <span>
                 I created this work or have authority to submit it, and the
                 information I’ve provided is accurate.
@@ -348,16 +348,16 @@ export default function SharePage() {
         </section>
 
         {errorMessage && (
-          <p role="alert" className="bg-[#f0e2dc] p-3 text-[10px] text-[#783e42]">
+          <p role="alert" className="bg-[#fdecec] p-3 text-[10px] text-[#1e46c4]">
             {errorMessage}
           </p>
         )}
         {savedDraft && (
-          <div role="status" className="bg-[#e3e7d8] p-4">
-            <p className="text-[11px] font-medium text-[#44513d]">
+          <div role="status" className="bg-[#e2eaf3] p-4">
+            <p className="text-[11px] font-medium text-[#2b4268]">
               Draft saved on this device.
             </p>
-            <p className="mt-1 text-[10px] leading-5 text-[#56614a]">
+            <p className="mt-1 text-[10px] leading-5 text-[#35507d]">
               It has not been submitted to Lived. Your selected media file is
               not included. Membership and review tools are still in
               development.
@@ -365,7 +365,7 @@ export default function SharePage() {
             <button
               type="button"
               onClick={downloadDraft}
-              className="mt-3 text-[10px] text-[#44513d] underline underline-offset-2"
+              className="mt-3 text-[10px] text-[#2b4268] underline underline-offset-2"
             >
               Download draft details
             </button>
@@ -375,11 +375,11 @@ export default function SharePage() {
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            className="bg-[#783e42] px-5 py-3 text-[10px] font-medium text-[#fffaf2] hover:bg-[#5e3034]"
+            className="bg-[#1e46c4] px-5 py-3 text-[10px] font-medium text-[#ffffff] hover:bg-[#b02f4a]"
           >
             Save draft on this device
           </button>
-          <p className="max-w-[360px] text-[9px] leading-4 text-[#817669]">
+          <p className="max-w-[360px] text-[9px] leading-4 text-[#6b7684]">
             Nothing is sent to a server. We’ll open submissions after accounts
             and human review are ready.
           </p>

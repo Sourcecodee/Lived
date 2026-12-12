@@ -70,15 +70,15 @@ function PostHeader({
   return (
     <header className="flex items-center justify-between gap-4 py-3">
       <div className="min-w-0">
-        <p className="truncate text-[15px] font-semibold text-[#29241f]">{creator}</p>
-        <p className="mt-0.5 truncate text-[13px] text-[#756d63]">{source}</p>
+        <p className="truncate text-[15px] font-semibold text-[#111827]">{creator}</p>
+        <p className="mt-0.5 truncate text-[13px] text-[#5c6672]">{source}</p>
       </div>
       <a
         href={href}
         target="_blank"
         rel="noreferrer"
         aria-label={`Open ${creator} at ${source}`}
-        className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#783e42] hover:bg-[#eee7db]"
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#1e46c4] hover:bg-[#eef2f7]"
       >
         <ExternalLink size={18} strokeWidth={1.6} />
       </a>
@@ -88,14 +88,14 @@ function PostHeader({
 
 function ArtworkCard({ item }: { item: Extract<DiscoveryItem, { kind: "artwork" }> }) {
   return (
-    <article className="border-b border-[#d9d0c3] pb-8">
+    <article className="border-b border-[#d3dde7] pb-8">
       <PostHeader
         creator={item.artist || "Artist not recorded"}
         source={item.sourceName}
         href={item.sourceUrl}
       />
       <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="group block">
-        <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#e8e1d7]">
+        <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#e8eef5]">
           <Image
             src={item.imageUrl}
             alt={`${item.title}${item.artist ? `, by ${item.artist}` : ""}`}
@@ -107,14 +107,14 @@ function ArtworkCard({ item }: { item: Extract<DiscoveryItem, { kind: "artwork" 
         </div>
       </a>
       <div className="pt-4">
-        <p className="text-[15px] leading-6 text-[#29241f]">
+        <p className="text-[15px] leading-6 text-[#111827]">
           <span className="font-semibold">{item.title}</span>
-          {item.date && <span className="text-[#625b52]"> · {item.date}</span>}
+          {item.date && <span className="text-[#4c5a6b]"> · {item.date}</span>}
         </p>
-        <p className="mt-1 text-[14px] leading-6 text-[#625b52]">
+        <p className="mt-1 text-[14px] leading-6 text-[#4c5a6b]">
           {[item.medium, item.department, item.category].filter(Boolean).join(" · ")}
         </p>
-        <p className="mt-2 text-[13px] leading-5 text-[#756d63]">
+        <p className="mt-2 text-[13px] leading-5 text-[#5c6672]">
           {item.rightsStatement}
         </p>
       </div>
@@ -124,10 +124,10 @@ function ArtworkCard({ item }: { item: Extract<DiscoveryItem, { kind: "artwork" 
 
 function TrackCard({ item }: { item: Extract<DiscoveryItem, { kind: "track" }> }) {
   return (
-    <article className="border-b border-[#d9d0c3] pb-8">
+    <article className="border-b border-[#d3dde7] pb-8">
       <PostHeader creator={item.artist} source="Music · Deezer" href={item.artistUrl} />
       {item.coverUrl ? (
-        <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#e8e1d7]">
+        <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#e8eef5]">
           <Image
             src={item.coverUrl}
             alt={`${item.album} cover`}
@@ -138,15 +138,15 @@ function TrackCard({ item }: { item: Extract<DiscoveryItem, { kind: "track" }> }
           />
         </div>
       ) : (
-        <div className="flex aspect-[3/2] w-full flex-col items-center justify-center gap-4 bg-[#eee7db] text-center">
-          <AudioLines size={42} strokeWidth={1.2} className="text-[#783e42]" />
+        <div className="flex aspect-[3/2] w-full flex-col items-center justify-center gap-4 bg-[#eef2f7] text-center">
+          <AudioLines size={42} strokeWidth={1.2} className="text-[#1e46c4]" />
           <p className="max-w-[80%] font-serif text-3xl">{item.title}</p>
         </div>
       )}
       <div className="pt-4">
-        <p className="text-[15px] leading-6 text-[#29241f]">
+        <p className="text-[15px] leading-6 text-[#111827]">
           <span className="font-semibold">{item.title}</span>
-          <span className="text-[#625b52]"> · {item.album}</span>
+          <span className="text-[#4c5a6b]"> · {item.album}</span>
         </p>
         {item.previewUrl ? (
           <audio
@@ -159,7 +159,7 @@ function TrackCard({ item }: { item: Extract<DiscoveryItem, { kind: "track" }> }
             Your browser does not support audio playback.
           </audio>
         ) : (
-          <p className="mt-3 text-[14px] text-[#756d63]">
+          <p className="mt-3 text-[14px] text-[#5c6672]">
             No preview is available for this track.
           </p>
         )}
@@ -174,31 +174,31 @@ function CodebaseCard({
   item: Extract<DiscoveryItem, { kind: "codebase" }>;
 }) {
   return (
-    <article className="border-b border-[#d9d0c3] pb-8">
+    <article className="border-b border-[#d3dde7] pb-8">
       <PostHeader creator={item.owner} source="Codebase · GitHub" href={item.ownerUrl} />
       <a
         href={item.repositoryUrl}
         target="_blank"
         rel="noreferrer"
-        className="flex aspect-[3/2] w-full min-w-0 flex-col justify-between bg-[#29241f] p-6 text-[#f5f0e7] transition-colors hover:bg-[#37302a] sm:p-9"
+        className="flex aspect-[3/2] w-full min-w-0 flex-col justify-between bg-[#111827] p-6 text-[#f8fafc] transition-colors hover:bg-[#1d293b] sm:p-9"
       >
-        <span className="font-mono text-[15px] text-[#d3b88a]">
+        <span className="font-mono text-[15px] text-[#a8c0ff]">
           {item.language || "Open source project"}
         </span>
         <span>
           <span className="block break-all font-mono text-[28px] leading-tight sm:text-[38px]">
             {item.owner}/{item.name}
           </span>
-          <span className="mt-4 inline-flex items-center gap-2 text-[14px] text-[#e8d9bf]">
+          <span className="mt-4 inline-flex items-center gap-2 text-[14px] text-[#dbe6ff]">
             View repository <ExternalLink size={15} />
           </span>
         </span>
       </a>
       <div className="pt-4">
-        <p className="text-[14px] leading-6 text-[#625b52]">
+        <p className="text-[14px] leading-6 text-[#4c5a6b]">
           {item.description || "No project description provided."}
         </p>
-        <p className="mt-2 text-[13px] leading-5 text-[#756d63]">
+        <p className="mt-2 text-[13px] leading-5 text-[#5c6672]">
           {item.language || "Language not listed"} · {item.license} · Updated{" "}
           {new Date(item.updatedAt).toLocaleDateString(undefined, {
             month: "short",
@@ -212,7 +212,7 @@ function CodebaseCard({
 
 function BookCard({ item }: { item: Extract<DiscoveryItem, { kind: "book" }> }) {
   return (
-    <article className="border-b border-[#d9d0c3] pb-8">
+    <article className="border-b border-[#d3dde7] pb-8">
       <PostHeader
         creator={item.author || "Author not recorded"}
         source="Books · Open Library"
@@ -223,7 +223,7 @@ function BookCard({ item }: { item: Extract<DiscoveryItem, { kind: "book" }> }) 
           href={item.sourceUrl}
           target="_blank"
           rel="noreferrer"
-          className="relative block aspect-[3/2] w-full overflow-hidden bg-[#e8e1d7]"
+          className="relative block aspect-[3/2] w-full overflow-hidden bg-[#e8eef5]"
         >
           <Image
             src={item.coverUrl}
@@ -239,30 +239,30 @@ function BookCard({ item }: { item: Extract<DiscoveryItem, { kind: "book" }> }) 
           href={item.sourceUrl}
           target="_blank"
           rel="noreferrer"
-          className="flex aspect-[3/2] w-full flex-col items-center justify-center bg-[#e4ddcf] p-8 text-center"
+          className="flex aspect-[3/2] w-full flex-col items-center justify-center bg-[#dee7f0] p-8 text-center"
         >
           <span className="font-serif text-[32px] leading-tight">{item.title}</span>
-          <span className="mt-4 text-[14px] text-[#625b52]">
+          <span className="mt-4 text-[14px] text-[#4c5a6b]">
             {item.author || "Author not recorded"}
           </span>
         </a>
       )}
       <div className="pt-4">
-        <p className="text-[16px] leading-6 text-[#29241f]">
+        <p className="text-[16px] leading-6 text-[#111827]">
           <a
             href={item.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="font-semibold hover:text-[#783e42]"
+            className="font-semibold hover:text-[#1e46c4]"
           >
             {item.title}
           </a>
         </p>
-        <p className="mt-1 text-[14px] leading-6 text-[#625b52]">
+        <p className="mt-1 text-[14px] leading-6 text-[#4c5a6b]">
           {[item.author, item.year].filter(Boolean).join(" · ")}
         </p>
         {item.editionCount && (
-          <p className="mt-1 text-[13px] text-[#756d63]">
+          <p className="mt-1 text-[13px] text-[#5c6672]">
             {item.editionCount} catalogued editions
           </p>
         )}
@@ -273,7 +273,7 @@ function BookCard({ item }: { item: Extract<DiscoveryItem, { kind: "book" }> }) 
 
 function IdeaCard({ item }: { item: Extract<DiscoveryItem, { kind: "idea" }> }) {
   return (
-    <article className="border-b border-[#d9d0c3] pb-8">
+    <article className="border-b border-[#d3dde7] pb-8">
       <PostHeader
         creator={item.authors[0] || item.publisher || "Contributor not recorded"}
         source="Ideas & research · Crossref"
@@ -283,26 +283,26 @@ function IdeaCard({ item }: { item: Extract<DiscoveryItem, { kind: "idea" }> }) 
         href={item.sourceUrl}
         target="_blank"
         rel="noreferrer"
-        className="flex aspect-[3/2] w-full flex-col justify-between bg-[#e9e3d8] p-6 text-[#29241f] transition-colors hover:bg-[#e2d9ca] sm:p-9"
+        className="flex aspect-[3/2] w-full flex-col justify-between bg-[#edf2f8] p-6 text-[#111827] transition-colors hover:bg-[#e0e8f0] sm:p-9"
       >
-        <span className="flex items-center gap-2 text-[13px] font-medium tracking-[0.08em] text-[#783e42] uppercase">
+        <span className="flex items-center gap-2 text-[13px] font-medium tracking-[0.08em] text-[#1e46c4] uppercase">
           <Lightbulb size={17} strokeWidth={1.5} />
           {item.type.replaceAll("-", " ")}
         </span>
         <span className="font-serif text-[26px] leading-tight sm:text-[32px]">
           {item.title}
         </span>
-        <span className="inline-flex items-center gap-2 text-[14px] text-[#783e42]">
+        <span className="inline-flex items-center gap-2 text-[14px] text-[#1e46c4]">
           Read the source <ExternalLink size={15} />
         </span>
       </a>
       <div className="pt-4">
-        <p className="text-[14px] leading-6 text-[#625b52]">
+        <p className="text-[14px] leading-6 text-[#4c5a6b]">
           {[item.authors.join(", "), item.publication, item.publisher, item.year]
             .filter(Boolean)
             .join(" · ")}
         </p>
-        <p className="mt-2 text-[13px] leading-5 text-[#756d63]">
+        <p className="mt-2 text-[13px] leading-5 text-[#5c6672]">
           Crossref provides publication metadata; full-text access and reuse
           rights depend on the publisher.
         </p>
@@ -313,7 +313,7 @@ function IdeaCard({ item }: { item: Extract<DiscoveryItem, { kind: "idea" }> }) 
 
 function PhotoCard({ item }: { item: Extract<DiscoveryItem, { kind: "photo" }> }) {
   return (
-    <article className="border-b border-[#d9d0c3] pb-8">
+    <article className="border-b border-[#d3dde7] pb-8">
       <PostHeader
         creator={item.artist || "Creator not recorded"}
         source="Photography · Unsplash"
@@ -323,7 +323,7 @@ function PhotoCard({ item }: { item: Extract<DiscoveryItem, { kind: "photo" }> }
         href={item.sourceUrl}
         target="_blank"
         rel="noreferrer"
-        className="relative block aspect-[3/2] w-full overflow-hidden bg-[#e8e1d7]"
+        className="relative block aspect-[3/2] w-full overflow-hidden bg-[#e8eef5]"
       >
         <Image
           src={item.imageUrl}
@@ -336,8 +336,8 @@ function PhotoCard({ item }: { item: Extract<DiscoveryItem, { kind: "photo" }> }
       </a>
       <div className="flex items-start justify-between gap-4 pt-4">
         <div>
-          <p className="text-[15px] font-semibold leading-6 text-[#29241f]">{item.title}</p>
-          <p className="mt-1 text-[14px] leading-6 text-[#625b52]">
+          <p className="text-[15px] font-semibold leading-6 text-[#111827]">{item.title}</p>
+          <p className="mt-1 text-[14px] leading-6 text-[#4c5a6b]">
             {item.artist || "Creator not recorded"}
           </p>
         </div>
@@ -346,19 +346,19 @@ function PhotoCard({ item }: { item: Extract<DiscoveryItem, { kind: "photo" }> }
             href={item.rightsUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 text-[13px] text-[#783e42] underline underline-offset-4"
+            className="inline-flex shrink-0 items-center gap-1 text-[13px] text-[#1e46c4] underline underline-offset-4"
           >
             {item.artist} <ExternalLink size={13} />
           </a>
         )}
       </div>
-      <p className="mt-2 text-[13px] leading-5 text-[#756d63]">
+      <p className="mt-2 text-[13px] leading-5 text-[#5c6672]">
         Photo by {item.artist || "an Unsplash photographer"} on{" "}
         <a
           href="https://unsplash.com/?utm_source=lived&utm_medium=referral"
           target="_blank"
           rel="noreferrer"
-          className="underline underline-offset-4 hover:text-[#783e42]"
+          className="underline underline-offset-4 hover:text-[#1e46c4]"
         >
           Unsplash
         </a>{" "}
@@ -533,7 +533,7 @@ export function DiscoveryFeed() {
       aria-labelledby="discovery-heading"
     >
       <div className="mb-5">
-        <p className="text-[12px] font-semibold tracking-[0.12em] text-[#783e42] uppercase">
+        <p className="text-[12px] font-semibold tracking-[0.12em] text-[#1e46c4] uppercase">
           Lived · Discover
         </p>
         <h2
@@ -542,13 +542,13 @@ export function DiscoveryFeed() {
         >
           A feed of work made by people.
         </h2>
-        <p className="mt-2 text-[14px] leading-6 text-[#625b52]">
+        <p className="mt-2 text-[14px] leading-6 text-[#4c5a6b]">
           Art, music, code, books, ideas, and photography—with the maker and
           original source close by.
         </p>
       </div>
 
-      <div className="border-y border-[#d9d0c3] bg-[#f5f0e7] py-3 sm:border-0 sm:bg-transparent sm:py-0">
+      <div className="border-y border-[#d3dde7] bg-[#f8fafc] py-3 sm:border-0 sm:bg-transparent sm:py-0">
         <div
           className="flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain"
           role="group"
@@ -565,26 +565,26 @@ export function DiscoveryFeed() {
               }}
               className={`flex min-h-11 shrink-0 items-center justify-start rounded-full px-4 py-2.5 text-left text-[14px] font-medium transition-all sm:min-h-0 ${
                 source === item.id
-                  ? "bg-[#9a4f4a] text-[#fffaf2] shadow-[0_5px_14px_rgba(154,79,74,0.2)]"
-                  : "bg-[#e5e9df] text-[#4b5d56] hover:-translate-y-0.5 hover:bg-[#d8e1d4]"
+                  ? "bg-[#2f5be6] text-[#ffffff] shadow-[0_5px_14px_rgba(47,91,230,0.2)]"
+                  : "bg-[#e6edf5] text-[#2f4a75] hover:-translate-y-0.5 hover:bg-[#dbe7f2]"
               }`}
             >
               {item.label}
             </button>
           ))}
         </div>
-        <p className="mt-2 flex items-center gap-1 text-[12px] text-[#756d63] sm:hidden">
+        <p className="mt-2 flex items-center gap-1 text-[12px] text-[#5c6672] sm:hidden">
           Scroll for more categories <ArrowRight size={13} aria-hidden="true" />
         </p>
       </div>
 
       <div className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[380px] text-[13px] leading-5 text-[#756d63]">
+        <p className="max-w-[380px] text-[13px] leading-5 text-[#5c6672]">
           {sourceNotes[source]}
         </p>
         <form onSubmit={handleSearch} className="flex w-full sm:max-w-[300px]">
-            <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-[#d2d6c9] bg-[#fffdf8]/75 px-4 shadow-sm transition focus-within:border-[#496f78] focus-within:ring-2 focus-within:ring-[#496f78]/15">
-            <Search size={16} className="shrink-0 text-[#783e42]" aria-hidden="true" />
+            <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-[#d0dce7] bg-[#ffffff]/75 px-4 shadow-sm transition focus-within:border-[#2f5be6] focus-within:ring-2 focus-within:ring-[#2f5be6]/15">
+            <Search size={16} className="shrink-0 text-[#1e46c4]" aria-hidden="true" />
             <input
               value={queryInput}
               onChange={(event) => setQueryInput(event.target.value)}
@@ -602,12 +602,12 @@ export function DiscoveryFeed() {
                             : "Search photographers or subjects"
               }
               aria-label={`Search ${sources.find((item) => item.id === source)?.label}`}
-              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#9a9d91]"
+              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#8b96a5]"
             />
           </label>
           <button
             type="submit"
-            className="ml-2 rounded-full bg-[#496f78] px-4 text-[14px] font-semibold text-white transition hover:bg-[#36565d]"
+            className="ml-2 rounded-full bg-[#2f5be6] px-4 text-[14px] font-semibold text-white transition hover:bg-[#1e3fae]"
           >
             Go
           </button>
@@ -620,38 +620,38 @@ export function DiscoveryFeed() {
         className="pt-2"
       >
         {loading && items.length === 0 ? (
-          <p className="py-12 text-center text-[15px] text-[#756d63]" aria-live="polite">
+          <p className="py-12 text-center text-[15px] text-[#5c6672]" aria-live="polite">
             Finding work from {sourceName || "the selected source"}…
           </p>
         ) : errorMessage && items.length === 0 ? (
-          <div role="alert" className="bg-[#f0e2dc] px-5 py-7">
-            <p className="font-serif text-xl text-[#783e42]">
+          <div role="alert" className="bg-[#fdecec] px-5 py-7">
+            <p className="font-serif text-xl text-[#1e46c4]">
               This source is temporarily unavailable.
             </p>
-            <p className="mt-2 text-[14px] leading-6 text-[#625b52]">
+            <p className="mt-2 text-[14px] leading-6 text-[#4c5a6b]">
               {errorMessage}
             </p>
             <button
               type="button"
               onClick={retry}
-              className="mt-4 inline-flex items-center gap-2 border border-[#783e42] px-4 py-2.5 text-[14px] text-[#783e42] hover:bg-[#783e42] hover:text-white"
+              className="mt-4 inline-flex items-center gap-2 border border-[#1e46c4] px-4 py-2.5 text-[14px] text-[#1e46c4] hover:bg-[#1e46c4] hover:text-white"
             >
               <RotateCw size={15} /> Try again
             </button>
           </div>
         ) : items.length === 0 && hasMore ? (
-          <div className="bg-[#eee7db] px-6 py-10 text-center">
-            <p className="text-[15px] text-[#625b52]">
+          <div className="bg-[#eef2f7] px-6 py-10 text-center">
+            <p className="text-[15px] text-[#4c5a6b]">
               No records in this batch. Continue to the next page.
             </p>
             <div ref={loadMoreRef} className="mt-4">
               {loadingMore ? (
-                <p className="text-[14px] text-[#756d63]">Finding more work…</p>
+                <p className="text-[14px] text-[#5c6672]">Finding more work…</p>
               ) : loadMoreError ? (
                 <button
                   type="button"
                   onClick={retryNextPage}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium text-[#783e42]"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium text-[#1e46c4]"
                 >
                   <RotateCw size={15} /> Try again
                 </button>
@@ -659,7 +659,7 @@ export function DiscoveryFeed() {
                 <button
                   type="button"
                   onClick={requestNextPage}
-                  className="px-4 py-2 text-[14px] font-medium text-[#783e42]"
+                  className="px-4 py-2 text-[14px] font-medium text-[#1e46c4]"
                 >
                   Load next batch
                 </button>
@@ -667,7 +667,7 @@ export function DiscoveryFeed() {
             </div>
           </div>
         ) : items.length === 0 && !loading ? (
-          <p className="bg-[#eee7db] px-6 py-10 text-center text-[15px] text-[#625b52]">
+          <p className="bg-[#eef2f7] px-6 py-10 text-center text-[15px] text-[#4c5a6b]">
             No results found. Try another search.
           </p>
         ) : items.length > 0 ? (
@@ -675,18 +675,18 @@ export function DiscoveryFeed() {
             {warnings.length > 0 && (
               <p
                 role="status"
-                className="mb-5 bg-[#eee7db] px-4 py-3 text-[13px] leading-6 text-[#625b52]"
+                className="mb-5 bg-[#eef2f7] px-4 py-3 text-[13px] leading-6 text-[#4c5a6b]"
               >
                 {warnings.join(" ")} Showing results from the available source.
               </p>
             )}
-            <div className="mb-2 flex items-center justify-between gap-4 text-[13px] text-[#756d63]">
+            <div className="mb-2 flex items-center justify-between gap-4 text-[13px] text-[#5c6672]">
               <p>{items.length} discoveries from {sourceName}</p>
               <a
                 href={sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 underline underline-offset-4 hover:text-[#783e42]"
+                className="inline-flex shrink-0 items-center gap-2 underline underline-offset-4 hover:text-[#1e46c4]"
               >
                 About this source <ExternalLink size={14} />
               </a>
@@ -700,7 +700,7 @@ export function DiscoveryFeed() {
               source === "books" ||
               source === "ideas" ||
               source === "photography") && (
-              <p className="mt-6 text-[13px] leading-6 text-[#756d63]">
+              <p className="mt-6 text-[13px] leading-6 text-[#5c6672]">
                 {source === "code"
                   ? "GitHub repository metadata and declared licenses are supplied by GitHub. Repository listings do not establish authorship or guarantee that a project is human-made."
                   : source === "books"
@@ -717,16 +717,16 @@ export function DiscoveryFeed() {
                 aria-live="polite"
               >
                 {loadingMore ? (
-                  <p className="text-[14px] text-[#756d63]">Finding more work…</p>
+                  <p className="text-[14px] text-[#5c6672]">Finding more work…</p>
                 ) : loadMoreError ? (
                   <>
-                    <p className="text-[14px] text-[#783e42]">
+                    <p className="text-[14px] text-[#1e46c4]">
                       More work could not be loaded: {loadMoreError}
                     </p>
                     <button
                       type="button"
                       onClick={retryNextPage}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium text-[#783e42] hover:bg-[#eee7db]"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium text-[#1e46c4] hover:bg-[#eef2f7]"
                     >
                       <RotateCw size={15} /> Try again
                     </button>
@@ -735,7 +735,7 @@ export function DiscoveryFeed() {
                   <button
                     type="button"
                     onClick={requestNextPage}
-                    className="px-4 py-2 text-[14px] font-medium text-[#783e42] hover:bg-[#eee7db]"
+                    className="px-4 py-2 text-[14px] font-medium text-[#1e46c4] hover:bg-[#eef2f7]"
                   >
                     Load more
                   </button>

@@ -9,10 +9,10 @@ export default function AboutPage() {
         description="Lived is a considered home for original work and first-hand knowledge—where the maker, the source, and the story behind a piece matter as much as the piece itself."
       />
       <div className="grid gap-10 py-9 sm:grid-cols-[0.7fr_1.3fr] sm:gap-16 sm:py-14">
-        <p className="display-font text-[25px] leading-snug tracking-[-0.04em] text-[#783e42] sm:text-[30px]">
+        <p className="display-font text-[25px] leading-snug tracking-[-0.04em] text-[#1e46c4] sm:text-[30px]">
           Every original has a person, a process, and a point of origin.
         </p>
-        <div className="space-y-5 text-[12px] leading-6 text-[#625b52]">
+        <div className="space-y-5 text-[12px] leading-6 text-[#4c5a6b]">
           <p>
             Art, music, craft, writing, code, and first-hand knowledge all carry
             a human point of view. Lived brings these forms together without
@@ -29,7 +29,7 @@ export default function AboutPage() {
             decisions, and evidence rather than treating AI assistance alone
             as a verdict.
           </p>
-          <h2 className="display-font pt-3 text-[25px] tracking-[-0.04em] text-[#29241f]">
+          <h2 className="display-font pt-3 text-[25px] tracking-[-0.04em] text-[#111827]">
             How Lived review will work
           </h2>
           <p>
@@ -50,16 +50,16 @@ export default function AboutPage() {
           </p>
         </div>
       </div>
-      <section className="grid gap-6 bg-[#29241f] p-6 text-[#f5f0e7] sm:grid-cols-3 sm:p-8">
+      <section className="grid gap-6 bg-[#111827] p-6 text-[#f8fafc] sm:grid-cols-3 sm:p-8">
         {[
           ["01", "The maker", "Who created the work?"],
           ["02", "The making", "What evidence supports its authorship?"],
           ["03", "The origin", "Where did it come from, and what is its history?"],
         ].map(([number, title, copy]) => (
           <div key={number}>
-            <p className="font-serif text-[11px] italic text-[#d3b88a]">{number}</p>
+            <p className="font-serif text-[11px] italic text-[#a8c0ff]">{number}</p>
             <h2 className="mt-2 font-serif text-[19px]">{title}</h2>
-            <p className="mt-1 text-[10px] leading-5 text-[#c8beb0]">{copy}</p>
+            <p className="mt-1 text-[10px] leading-5 text-[#c2cfdc]">{copy}</p>
           </div>
         ))}
       </section>

@@ -11,24 +11,24 @@ export default function Home() {
 
         <aside className="hidden pt-12 lg:block">
           <div className="sticky top-8">
-            <p className="text-[12px] font-semibold tracking-[0.12em] text-[#783e42] uppercase">
+            <p className="text-[12px] font-semibold tracking-[0.12em] text-[#1e46c4] uppercase">
               A note from Lived
             </p>
             <p className="mt-3 font-serif text-[24px] leading-tight">
               Good work comes with a story.
             </p>
-            <p className="mt-3 text-[14px] leading-6 text-[#625b52]">
+            <p className="mt-3 text-[14px] leading-6 text-[#4c5a6b]">
               Here you can discover things people made, alongside their source,
               process, and provenance.
             </p>
             <Link
               href="/about"
-              className="mt-4 inline-flex items-center gap-2 text-[14px] text-[#783e42] underline underline-offset-4 hover:text-[#29241f]"
+              className="mt-4 inline-flex items-center gap-2 text-[14px] text-[#1e46c4] underline underline-offset-4 hover:text-[#111827]"
             >
               How Lived works <ArrowUpRight size={15} />
             </Link>
-            <div className="mt-8 border-t border-[#d9d0c3] pt-5">
-              <p className="text-[12px] font-semibold tracking-[0.1em] text-[#68735b] uppercase">
+            <div className="mt-8 border-t border-[#d3dde7] pt-5">
+              <p className="text-[12px] font-semibold tracking-[0.1em] text-[#3d5a8c] uppercase">
                 From the collection
               </p>
               {editorialCollections.map((collection) => (
@@ -37,10 +37,10 @@ export default function Home() {
                   href={`/collections/${collection.slug}`}
                   className="group mt-4 block"
                 >
-                  <span className="block font-serif text-[18px] leading-snug group-hover:text-[#783e42]">
+                  <span className="block font-serif text-[18px] leading-snug group-hover:text-[#1e46c4]">
                     {collection.title}
                   </span>
-                  <span className="mt-1 block text-[13px] leading-5 text-[#756d63]">
+                  <span className="mt-1 block text-[13px] leading-5 text-[#5c6672]">
                     {collection.subtitle}
                   </span>
                 </Link>

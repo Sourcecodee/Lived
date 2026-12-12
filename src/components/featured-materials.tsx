@@ -25,7 +25,7 @@ export function FeaturedMaterials() {
 
   if (error) {
     return (
-      <p role="status" className="py-8 text-[11px] text-[#756d63]">
+      <p role="status" className="py-8 text-[11px] text-[#5c6672]">
         The collection is taking a moment to respond.{" "}
         <Link href="/materials" className="underline underline-offset-2">
           Browse the collection
@@ -40,9 +40,9 @@ export function FeaturedMaterials() {
       <div aria-label="Loading sourced works" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((item) => (
           <div key={item} className="animate-pulse">
-            <div className="aspect-[4/5] bg-[#e2dacf]" />
-            <div className="mt-3 h-3 w-3/4 bg-[#e2dacf]" />
-            <div className="mt-2 h-2 w-1/2 bg-[#e2dacf]" />
+            <div className="aspect-[4/5] bg-[#e4ebf2]" />
+            <div className="mt-3 h-3 w-3/4 bg-[#e4ebf2]" />
+            <div className="mt-2 h-2 w-1/2 bg-[#e4ebf2]" />
           </div>
         ))}
       </div>
@@ -54,7 +54,7 @@ export function FeaturedMaterials() {
       {materials.map((material, index) => (
         <article key={material.id} className={index === 0 ? "sm:col-span-2 sm:row-span-2" : ""}>
           <Link href={`/materials/${material.id}`} className="group block">
-            <div className={`relative overflow-hidden bg-[#e2dacf] ${index === 0 ? "aspect-[1.12/1] sm:aspect-[1.4/1]" : "aspect-[4/5]"}`}>
+            <div className={`relative overflow-hidden bg-[#e4ebf2] ${index === 0 ? "aspect-[1.12/1] sm:aspect-[1.4/1]" : "aspect-[4/5]"}`}>
               {material.imageUrl ? (
                 <Image
                   src={material.imageUrl}
@@ -64,16 +64,16 @@ export function FeaturedMaterials() {
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center px-6 text-center font-serif text-[17px] text-[#625b52]">
+                <div className="flex h-full items-center justify-center px-6 text-center font-serif text-[17px] text-[#4c5a6b]">
                   {material.title}
                 </div>
               )}
             </div>
             <div className="pt-3">
-              <h3 className={`font-serif leading-snug text-[#29241f] group-hover:text-[#783e42] ${index === 0 ? "text-[19px] sm:text-[23px]" : "text-[15px]"}`}>
+              <h3 className={`font-serif leading-snug text-[#111827] group-hover:text-[#1e46c4] ${index === 0 ? "text-[19px] sm:text-[23px]" : "text-[15px]"}`}>
                 {material.title}
               </h3>
-              <p className="mt-1 text-[9px] text-[#756d63]">
+              <p className="mt-1 text-[9px] text-[#5c6672]">
                 {material.artistTitle || "Artist not recorded"}
                 {material.dateDisplay && ` · ${material.dateDisplay}`}
               </p>
